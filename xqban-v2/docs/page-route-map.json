@@ -1,0 +1,376 @@
+{
+  "about": {
+    "roles": "family",
+    "routes": [],
+    "entries": []
+  },
+  "call": {
+    "roles": "doctor",
+    "routes": [],
+    "entries": [
+      "call-cam",
+      "call-caption",
+      "call-hangup",
+      "call-mute"
+    ]
+  },
+  "catalog": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "catalog-item"
+    ]
+  },
+  "certFace": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "face-skip"
+    ]
+  },
+  "certIdentity": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "cert-proxy",
+      "cert-start"
+    ]
+  },
+  "certResult": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "speak-result",
+      "tab"
+    ]
+  },
+  "certSubmit": {
+    "roles": "elder",
+    "routes": [],
+    "entries": []
+  },
+  "check": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "check-again"
+    ]
+  },
+  "contact": {
+    "roles": "village",
+    "routes": [],
+    "entries": [
+      "speak-page"
+    ]
+  },
+  "family": {
+    "roles": "family",
+    "routes": [
+      "contact"
+    ],
+    "entries": [
+      "call",
+      "go"
+    ]
+  },
+  "familyHome": {
+    "roles": "family",
+    "routes": [
+      "certIdentity"
+    ],
+    "entries": [
+      "go",
+      "order-detail",
+      "service",
+      "tab",
+      "task"
+    ]
+  },
+  "familyMe": {
+    "roles": "family",
+    "routes": [
+      "about",
+      "help"
+    ],
+    "entries": [
+      "go"
+    ]
+  },
+  "familyOrders": {
+    "roles": "family",
+    "routes": [
+      "orderDetail"
+    ],
+    "entries": [
+      "go"
+    ]
+  },
+  "forgot": {
+    "roles": "elder",
+    "routes": [
+      "login"
+    ],
+    "entries": [
+      "go",
+      "reset",
+      "send-code"
+    ]
+  },
+  "help": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "call"
+    ]
+  },
+  "home": {
+    "roles": "elder",
+    "routes": [
+      "rescue"
+    ],
+    "entries": [
+      "go"
+    ]
+  },
+  "itemDetail": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "item-submit"
+    ]
+  },
+  "login": {
+    "roles": "elder",
+    "routes": [
+      "forgot",
+      "register"
+    ],
+    "entries": [
+      "go",
+      "login",
+      "login-tab",
+      "send-code",
+      "wx-login"
+    ]
+  },
+  "me": {
+    "roles": "family",
+    "routes": [
+      "about",
+      "certIdentity",
+      "check",
+      "family",
+      "help",
+      "orders",
+      "policyList",
+      "profile",
+      "settings",
+      "tutorial"
+    ],
+    "entries": [
+      "go",
+      "logout",
+      "voice-nav"
+    ]
+  },
+  "orderDetail": {
+    "roles": "family",
+    "routes": [],
+    "entries": []
+  },
+  "orders": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "order-detail",
+      "order-filter"
+    ]
+  },
+  "pick": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "call-cid",
+      "v2-call"
+    ]
+  },
+  "policyDetail": {
+    "roles": "village",
+    "routes": [],
+    "entries": [
+      "speak-policy",
+      "voice"
+    ]
+  },
+  "policyList": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "policy",
+      "policy-sync",
+      "policy-tag",
+      "speak-policy"
+    ]
+  },
+  "profile": {
+    "roles": "nurse",
+    "routes": [],
+    "entries": []
+  },
+  "progress": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "transfer"
+    ]
+  },
+  "register": {
+    "roles": "elder",
+    "routes": [
+      "login"
+    ],
+    "entries": [
+      "go",
+      "register",
+      "send-code"
+    ]
+  },
+  "rescue": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "tab"
+    ]
+  },
+  "services": {
+    "roles": "doctor",
+    "routes": [
+      "policyList"
+    ],
+    "entries": [
+      "call",
+      "go",
+      "order-detail",
+      "service",
+      "tab",
+      "task"
+    ]
+  },
+  "settings": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "reset-demo",
+      "toggle-big"
+    ]
+  },
+  "sign": {
+    "roles": "family",
+    "routes": [],
+    "entries": [
+      "sign-play"
+    ]
+  },
+  "staffHome": {
+    "roles": "doctor",
+    "routes": [],
+    "entries": [
+      "call",
+      "tab"
+    ]
+  },
+  "staffMe": {
+    "roles": "doctor",
+    "routes": [
+      "about",
+      "help"
+    ],
+    "entries": [
+      "go"
+    ]
+  },
+  "staffTasks": {
+    "roles": "doctor",
+    "routes": [],
+    "entries": [
+      "call"
+    ]
+  },
+  "task": {
+    "roles": "village",
+    "routes": [
+      "certIdentity"
+    ],
+    "entries": [
+      "call",
+      "go",
+      "task-run",
+      "voice"
+    ]
+  },
+  "taskResult": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "speak-task",
+      "tab"
+    ]
+  },
+  "tasks": {
+    "roles": "village",
+    "routes": [],
+    "entries": [
+      "task",
+      "voice"
+    ]
+  },
+  "tutorial": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "tut-speak"
+    ]
+  },
+  "villageHome": {
+    "roles": "village",
+    "routes": [
+      "policyList",
+      "posts",
+      "tasks"
+    ],
+    "entries": [
+      "call",
+      "go",
+      "tab"
+    ]
+  },
+  "villageOrders": {
+    "roles": "village",
+    "routes": [
+      "orderDetail"
+    ],
+    "entries": [
+      "go"
+    ]
+  },
+  "voice": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "back",
+      "fill-text",
+      "say",
+      "text-submit",
+      "voice",
+      "voice-go",
+      "voice-text"
+    ]
+  },
+  "voiceNav": {
+    "roles": "elder",
+    "routes": [],
+    "entries": [
+      "vn-exit"
+    ]
+  }
+}

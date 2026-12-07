@@ -1,0 +1,132 @@
+{
+  "routes": [
+    [
+      "GET",
+      "/api/v1/orders/:no/checklist",
+      "elder, family, village, agent, town"
+    ],
+    [
+      "POST",
+      "/api/v1/orders/:no/transfer",
+      "village, agent"
+    ],
+    [
+      "POST",
+      "/api/v1/orders/:no/materials-complete",
+      "village, agent"
+    ],
+    [
+      "POST",
+      "/api/v1/orders/:no/receipts",
+      "village, agent"
+    ],
+    [
+      "POST",
+      "/api/v1/receipts/:id/verify",
+      "village, town"
+    ],
+    [
+      "POST",
+      "/api/v1/consult/appointments/:no/complete",
+      "doctor, nurse"
+    ],
+    [
+      "POST",
+      "/api/v1/evidence/:id/hold",
+      "village, town"
+    ],
+    [
+      "POST",
+      "/api/v1/evidence/:id/release",
+      "village, town"
+    ],
+    [
+      "POST",
+      "/api/v1/admin/rewrap",
+      "village, town"
+    ],
+    [
+      "GET",
+      "/api/v1/retention/scan",
+      "village, town"
+    ],
+    [
+      "GET",
+      "/api/v1/orders/:no/audit",
+      "elder, family, village, agent, town"
+    ],
+    [
+      "GET",
+      "/api/v1/orders/:no/audit.csv",
+      "village, town"
+    ],
+    [
+      "GET",
+      "/api/v1/orders/:no/receipts",
+      "elder, family, village, agent, town"
+    ],
+    [
+      "POST",
+      "/api/v1/evidence/upload",
+      "elder, family, village, agent"
+    ],
+    [
+      "GET",
+      "/api/v1/evidence/:id/file",
+      "elder, family, village, agent, doctor, nurse, town"
+    ],
+    [
+      "POST",
+      "/api/v1/evidence",
+      "village, agent, family"
+    ],
+    [
+      "GET",
+      "/api/v1/evidence/:id",
+      "village, agent, family, elder"
+    ],
+    [
+      "POST",
+      "/api/v1/evidence/:id/verify",
+      "village"
+    ],
+    [
+      "POST",
+      "/api/v1/orders/:no/complete",
+      "village, agent"
+    ],
+    [
+      "GET",
+      "/api/v1/insurance/households",
+      "village, agent, town"
+    ],
+    [
+      "POST",
+      "/api/v1/insurance/households/import",
+      "village"
+    ],
+    [
+      "GET",
+      "/api/v1/insurance/households/:id/summary",
+      "village, agent, town"
+    ],
+    [
+      "POST",
+      "/api/v1/insurance/records/:id/verify",
+      "village, agent"
+    ],
+    [
+      "GET",
+      "/api/v1/audit/access",
+      "village, town"
+    ]
+  ],
+  "base": {
+    "材料上传": true,
+    "人工核验": true,
+    "回执登记": true,
+    "办结": true,
+    "审计流水": false,
+    "进度页": true
+  }
+}

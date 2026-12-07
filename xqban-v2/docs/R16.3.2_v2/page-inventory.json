@@ -1,0 +1,1346 @@
+[
+  {
+    "id": "PAGES.about",
+    "name": "about",
+    "role": "shared(doctor,elder,family,nurse,village)",
+    "hasMount": false,
+    "apis": [],
+    "acts": [],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "about",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "elder",
+      "family",
+      "nurse",
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.call",
+    "name": "call",
+    "role": "shared(doctor,elder,nurse)",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "call-cam",
+      "call-caption",
+      "call-hangup",
+      "call-mute"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "call",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "elder",
+      "nurse"
+    ]
+  },
+  {
+    "id": "PAGES.catalog",
+    "name": "catalog",
+    "role": "shared(elder,family,village)",
+    "hasMount": true,
+    "apis": [
+      "catalog",
+      "getV2Token"
+    ],
+    "acts": [
+      "catalog-item"
+    ],
+    "routes": [],
+    "data_sources": [
+      "api"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "catalog",
+      "params": {
+        "category": "CATEGORY_OF_ENTRY[svc]"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "category 必填"
+      ],
+      "paramDetail": {
+        "category": {
+          "expression": "CATEGORY_OF_ENTRY[svc]",
+          "expressionType": "unknown",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder",
+      "family",
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.certFace",
+    "name": "certFace",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [
+      "call"
+    ],
+    "acts": [
+      "face-skip"
+    ],
+    "routes": [],
+    "data_sources": [
+      "api"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "certFace",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.certIdentity",
+    "name": "certIdentity",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "cert-proxy",
+      "cert-start"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "certIdentity",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.certResult",
+    "name": "certResult",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-result",
+      "tab"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "certResult",
+      "params": {
+        "replace": "true"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "replace 必填"
+      ],
+      "paramDetail": {
+        "replace": {
+          "expression": "true",
+          "expressionType": "identifier",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.certSubmit",
+    "name": "certSubmit",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [
+      "call"
+    ],
+    "acts": [],
+    "routes": [],
+    "data_sources": [
+      "api"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "certSubmit",
+      "params": {
+        "replace": "true"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "replace 必填"
+      ],
+      "paramDetail": {
+        "replace": {
+          "expression": "true",
+          "expressionType": "identifier",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.check",
+    "name": "check",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [
+      "call",
+      "catalogItem",
+      "clearToken",
+      "endCall",
+      "familyContacts",
+      "getV2Token",
+      "loginV2",
+      "probe",
+      "queueConsult",
+      "resolveContacts",
+      "setToken",
+      "startCall",
+      "submitItem",
+      "transferOrder"
+    ],
+    "acts": [
+      "check-again",
+      "dispatch-assign",
+      "dispatch-close",
+      "dispatch-done",
+      "dispatch-open",
+      "order-detail"
+    ],
+    "routes": [],
+    "data_sources": [
+      "api",
+      "demo"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "check",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.contact",
+    "name": "contact",
+    "role": "shared",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-page"
+    ],
+    "routes": [],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "contact",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  {
+    "id": "PAGES.family",
+    "name": "family",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go"
+    ],
+    "routes": [
+      "contact"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "family",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.familyHome",
+    "name": "familyHome",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "order-detail",
+      "service",
+      "tab",
+      "task"
+    ],
+    "routes": [
+      "certIdentity"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "role-home",
+      "route": "familyHome",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family"
+    ]
+  },
+  {
+    "id": "PAGES.familyMe",
+    "name": "familyMe",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "about",
+      "help"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "familyMe",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family"
+    ]
+  },
+  {
+    "id": "PAGES.familyOrders",
+    "name": "familyOrders",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "orderDetail"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "familyOrders",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family"
+    ]
+  },
+  {
+    "id": "PAGES.forgot",
+    "name": "forgot",
+    "role": "shared",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "reset",
+      "send-code"
+    ],
+    "routes": [
+      "login"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "direct",
+      "route": "forgot",
+      "params": {},
+      "source": "URL",
+      "action": "直达",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  {
+    "id": "PAGES.help",
+    "name": "help",
+    "role": "shared(doctor,elder,family,nurse,village)",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "help",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "elder",
+      "family",
+      "nurse",
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.home",
+    "name": "home",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "rescue"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "role-home",
+      "route": "home",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.itemDetail",
+    "name": "itemDetail",
+    "role": "shared(elder,family,village)",
+    "hasMount": true,
+    "apis": [
+      "catalogItem"
+    ],
+    "acts": [
+      "item-submit"
+    ],
+    "routes": [],
+    "data_sources": [
+      "api"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "itemDetail",
+      "params": {
+        "code": "t.dataset.code"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "code 必填"
+      ],
+      "paramDetail": {
+        "code": {
+          "expression": "t.dataset.code",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder",
+      "family",
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.login",
+    "name": "login",
+    "role": "shared",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "login",
+      "login-tab",
+      "send-code",
+      "wx-login"
+    ],
+    "routes": [
+      "forgot",
+      "register"
+    ],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "login",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  {
+    "id": "PAGES.me",
+    "name": "me",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "logout",
+      "voice-nav"
+    ],
+    "routes": [
+      "about",
+      "certIdentity",
+      "check",
+      "family",
+      "help",
+      "orders",
+      "policyList",
+      "profile",
+      "settings",
+      "tutorial"
+    ],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "me",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.orderDetail",
+    "name": "orderDetail",
+    "role": "shared(elder,family,village)",
+    "hasMount": false,
+    "apis": [],
+    "acts": [],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "orderDetail",
+      "params": {
+        "no": "t.dataset.no"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "no 必填"
+      ],
+      "paramDetail": {
+        "no": {
+          "expression": "t.dataset.no",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder",
+      "family",
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.orders",
+    "name": "orders",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "order-detail",
+      "order-filter"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "direct",
+      "route": "orders",
+      "params": {},
+      "source": "tab",
+      "action": "底部导航",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.pick",
+    "name": "pick",
+    "role": "shared",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call-cid",
+      "v2-call"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "pick",
+      "params": {
+        "kind": "svc",
+        "mode": "'v2'"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "kind 必填",
+        "mode 必填"
+      ],
+      "paramDetail": {
+        "kind": {
+          "expression": "svc",
+          "expressionType": "identifier",
+          "runtimeValue": null
+        },
+        "mode": {
+          "expression": "'v2'",
+          "expressionType": "literal",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": []
+  },
+  {
+    "id": "PAGES.policyDetail",
+    "name": "policyDetail",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-policy",
+      "voice"
+    ],
+    "routes": [],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "policyDetail",
+      "params": {
+        "id": "t.dataset.id"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "id 必填"
+      ],
+      "paramDetail": {
+        "id": {
+          "expression": "t.dataset.id",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.policyList",
+    "name": "policyList",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "policy",
+      "policy-sync",
+      "policy-tag",
+      "speak-policy"
+    ],
+    "routes": [],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "policyList",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.profile",
+    "name": "profile",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "profile",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.progress",
+    "name": "progress",
+    "role": "shared(elder,family,village)",
+    "hasMount": true,
+    "apis": [
+      "checklist",
+      "orderProgress"
+    ],
+    "acts": [
+      "transfer"
+    ],
+    "routes": [],
+    "data_sources": [
+      "api"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "progress",
+      "params": {
+        "no": "created.orderNo"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "no 必填"
+      ],
+      "paramDetail": {
+        "no": {
+          "expression": "created.orderNo",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder",
+      "family",
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.register",
+    "name": "register",
+    "role": "shared",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "register",
+      "send-code"
+    ],
+    "routes": [
+      "login"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "direct",
+      "route": "register",
+      "params": {},
+      "source": "URL",
+      "action": "直达",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  {
+    "id": "PAGES.rescue",
+    "name": "rescue",
+    "role": "shared",
+    "hasMount": true,
+    "apis": [
+      "createEmergency",
+      "getV2Token"
+    ],
+    "acts": [
+      "tab"
+    ],
+    "routes": [],
+    "data_sources": [
+      "api"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "rescue",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  {
+    "id": "PAGES.services",
+    "name": "services",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go",
+      "order-detail",
+      "service",
+      "tab",
+      "task"
+    ],
+    "routes": [
+      "policyList"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "services",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.settings",
+    "name": "settings",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "reset-demo",
+      "toggle-big"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "settings",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.sign",
+    "name": "sign",
+    "role": "shared",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "sign-play"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "sign",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  {
+    "id": "PAGES.staffHome",
+    "name": "staffHome",
+    "role": "shared(doctor,nurse)",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "tab"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "role-home",
+      "route": "staffHome",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "nurse"
+    ]
+  },
+  {
+    "id": "PAGES.staffMe",
+    "name": "staffMe",
+    "role": "shared(doctor,nurse,village)",
+    "hasMount": true,
+    "apis": [
+      "call"
+    ],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "about",
+      "help"
+    ],
+    "data_sources": [
+      "api"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "staffMe",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "nurse",
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.staffTasks",
+    "name": "staffTasks",
+    "role": "shared(doctor,nurse)",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "direct",
+      "route": "staffTasks",
+      "params": {},
+      "source": "tab",
+      "action": "底部导航",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "nurse"
+    ]
+  },
+  {
+    "id": "PAGES.task",
+    "name": "task",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go",
+      "task-run",
+      "voice"
+    ],
+    "routes": [
+      "certIdentity"
+    ],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "param",
+      "route": "task",
+      "params": {
+        "id": "t.dataset.id"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "id 必填"
+      ],
+      "paramDetail": {
+        "id": {
+          "expression": "t.dataset.id",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.taskResult",
+    "name": "taskResult",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-task",
+      "tab"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "taskResult",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.tasks",
+    "name": "tasks",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "task",
+      "voice"
+    ],
+    "routes": [],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "tasks",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.tutorial",
+    "name": "tutorial",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "tut-speak"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "tutorial",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.villageHome",
+    "name": "villageHome",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go",
+      "tab"
+    ],
+    "routes": [
+      "policyList",
+      "posts",
+      "tasks"
+    ],
+    "data_sources": [
+      "demo"
+    ],
+    "entry": {
+      "type": "role-home",
+      "route": "villageHome",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.villageOrders",
+    "name": "villageOrders",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "orderDetail"
+    ],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "unknown",
+      "route": "villageOrders",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "village"
+    ]
+  },
+  {
+    "id": "PAGES.voice",
+    "name": "voice",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [
+      "call"
+    ],
+    "acts": [
+      "back",
+      "fill-text",
+      "say",
+      "text-submit",
+      "voice",
+      "voice-go",
+      "voice-text"
+    ],
+    "routes": [],
+    "data_sources": [
+      "api",
+      "demo"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "voice",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  {
+    "id": "PAGES.voiceNav",
+    "name": "voiceNav",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "vn-exit"
+    ],
+    "routes": [],
+    "data_sources": [
+      "static"
+    ],
+    "entry": {
+      "type": "flow",
+      "route": "voiceNav",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  }
+]

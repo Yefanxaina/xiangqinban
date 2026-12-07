@@ -1,0 +1,676 @@
+{
+  "about": {
+    "entry": {
+      "type": "unknown",
+      "route": "about",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family",
+      "doctor",
+      "nurse",
+      "village"
+    ]
+  },
+  "call": {
+    "entry": {
+      "type": "flow",
+      "route": "call",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "nurse"
+    ]
+  },
+  "catalog": {
+    "entry": {
+      "type": "param",
+      "route": "catalog",
+      "params": {
+        "category": "CATEGORY_OF_ENTRY[svc]"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "category 必填"
+      ],
+      "paramDetail": {
+        "category": {
+          "expression": "CATEGORY_OF_ENTRY[svc]",
+          "expressionType": "unknown",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "family",
+      "village"
+    ]
+  },
+  "certFace": {
+    "entry": {
+      "type": "flow",
+      "route": "certFace",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "certIdentity": {
+    "entry": {
+      "type": "flow",
+      "route": "certIdentity",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "certResult": {
+    "entry": {
+      "type": "param",
+      "route": "certResult",
+      "params": {
+        "replace": "true"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "replace 必填"
+      ],
+      "paramDetail": {
+        "replace": {
+          "expression": "true",
+          "expressionType": "identifier",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": []
+  },
+  "certSubmit": {
+    "entry": {
+      "type": "param",
+      "route": "certSubmit",
+      "params": {
+        "replace": "true"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "replace 必填"
+      ],
+      "paramDetail": {
+        "replace": {
+          "expression": "true",
+          "expressionType": "identifier",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": []
+  },
+  "check": {
+    "entry": {
+      "type": "unknown",
+      "route": "check",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "contact": {
+    "entry": {
+      "type": "unknown",
+      "route": "contact",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "family": {
+    "entry": {
+      "type": "unknown",
+      "route": "family",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "familyHome": {
+    "entry": {
+      "type": "role-home",
+      "route": "familyHome",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family"
+    ]
+  },
+  "familyMe": {
+    "entry": {
+      "type": "unknown",
+      "route": "familyMe",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family"
+    ]
+  },
+  "familyOrders": {
+    "entry": {
+      "type": "unknown",
+      "route": "familyOrders",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family"
+    ]
+  },
+  "forgot": {
+    "entry": {
+      "type": "direct",
+      "route": "forgot",
+      "params": {},
+      "source": "URL",
+      "action": "直达",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "help": {
+    "entry": {
+      "type": "unknown",
+      "route": "help",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "family",
+      "doctor",
+      "nurse",
+      "village"
+    ]
+  },
+  "home": {
+    "entry": {
+      "type": "role-home",
+      "route": "home",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "elder"
+    ]
+  },
+  "itemDetail": {
+    "entry": {
+      "type": "param",
+      "route": "itemDetail",
+      "params": {
+        "code": "t.dataset.code"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "code 必填"
+      ],
+      "paramDetail": {
+        "code": {
+          "expression": "t.dataset.code",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "family",
+      "village"
+    ]
+  },
+  "login": {
+    "entry": {
+      "type": "flow",
+      "route": "login",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "me": {
+    "entry": {
+      "type": "unknown",
+      "route": "me",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "orderDetail": {
+    "entry": {
+      "type": "param",
+      "route": "orderDetail",
+      "params": {
+        "no": "t.dataset.no"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "no 必填"
+      ],
+      "paramDetail": {
+        "no": {
+          "expression": "t.dataset.no",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "family",
+      "village"
+    ]
+  },
+  "orders": {
+    "entry": {
+      "type": "direct",
+      "route": "orders",
+      "params": {},
+      "source": "tab",
+      "action": "底部导航",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "pick": {
+    "entry": {
+      "type": "param",
+      "route": "pick",
+      "params": {
+        "kind": "svc",
+        "mode": "'v2'"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "kind 必填",
+        "mode 必填"
+      ],
+      "paramDetail": {
+        "kind": {
+          "expression": "svc",
+          "expressionType": "identifier",
+          "runtimeValue": null
+        },
+        "mode": {
+          "expression": "'v2'",
+          "expressionType": "literal",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": []
+  },
+  "policyDetail": {
+    "entry": {
+      "type": "param",
+      "route": "policyDetail",
+      "params": {
+        "id": "t.dataset.id"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "id 必填"
+      ],
+      "paramDetail": {
+        "id": {
+          "expression": "t.dataset.id",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": []
+  },
+  "policyList": {
+    "entry": {
+      "type": "flow",
+      "route": "policyList",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "profile": {
+    "entry": {
+      "type": "unknown",
+      "route": "profile",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "progress": {
+    "entry": {
+      "type": "param",
+      "route": "progress",
+      "params": {
+        "no": "created.orderNo"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "no 必填"
+      ],
+      "paramDetail": {
+        "no": {
+          "expression": "created.orderNo",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": [
+      "family",
+      "village"
+    ]
+  },
+  "register": {
+    "entry": {
+      "type": "direct",
+      "route": "register",
+      "params": {},
+      "source": "URL",
+      "action": "直达",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "rescue": {
+    "entry": {
+      "type": "flow",
+      "route": "rescue",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "services": {
+    "entry": {
+      "type": "unknown",
+      "route": "services",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "settings": {
+    "entry": {
+      "type": "unknown",
+      "route": "settings",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "sign": {
+    "entry": {
+      "type": "unknown",
+      "route": "sign",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "staffHome": {
+    "entry": {
+      "type": "role-home",
+      "route": "staffHome",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "nurse"
+    ]
+  },
+  "staffMe": {
+    "entry": {
+      "type": "unknown",
+      "route": "staffMe",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "nurse",
+      "village"
+    ]
+  },
+  "staffTasks": {
+    "entry": {
+      "type": "direct",
+      "route": "staffTasks",
+      "params": {},
+      "source": "tab",
+      "action": "底部导航",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "doctor",
+      "nurse"
+    ]
+  },
+  "task": {
+    "entry": {
+      "type": "param",
+      "route": "task",
+      "params": {
+        "id": "t.dataset.id"
+      },
+      "source": "go() 调用",
+      "action": "点击进入",
+      "preconditions": [
+        "id 必填"
+      ],
+      "paramDetail": {
+        "id": {
+          "expression": "t.dataset.id",
+          "expressionType": "member",
+          "runtimeValue": null
+        }
+      }
+    },
+    "allowedRoles": []
+  },
+  "taskResult": {
+    "entry": {
+      "type": "flow",
+      "route": "taskResult",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "tasks": {
+    "entry": {
+      "type": "unknown",
+      "route": "tasks",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "tutorial": {
+    "entry": {
+      "type": "unknown",
+      "route": "tutorial",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "villageHome": {
+    "entry": {
+      "type": "role-home",
+      "route": "villageHome",
+      "params": {},
+      "source": "ROLES[x].home",
+      "action": "切换角色进入",
+      "preconditions": [
+        "有效登录态"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "village"
+    ]
+  },
+  "villageOrders": {
+    "entry": {
+      "type": "unknown",
+      "route": "villageOrders",
+      "params": {},
+      "source": "未找到调用点",
+      "action": "待人工确认",
+      "preconditions": [],
+      "paramDetail": {}
+    },
+    "allowedRoles": [
+      "village"
+    ]
+  },
+  "voice": {
+    "entry": {
+      "type": "flow",
+      "route": "voice",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  },
+  "voiceNav": {
+    "entry": {
+      "type": "flow",
+      "route": "voiceNav",
+      "params": {},
+      "source": "go() 无参",
+      "action": "流程进入",
+      "preconditions": [
+        "前序流程"
+      ],
+      "paramDetail": {}
+    },
+    "allowedRoles": []
+  }
+}

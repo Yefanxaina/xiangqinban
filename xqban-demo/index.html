@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>乡亲办 · 南泥湾三台庄村数字助老演示</title>
+<link rel="icon" href="assets/logo.jpg">
+<link rel="stylesheet" href="styles.css?v=20261206-workbench">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="brand">
+    <img src="assets/logo.jpg" alt="乡亲办">
+    <div>
+      <h1>乡亲办</h1>
+      <div class="sub">开口即办 · 南泥湾三台庄村数字助老演示</div>
+    </div>
+  </div>
+  <div class="top-right">
+    <span class="badge demo">演示数据 · 全部虚构</span>
+    <label class="picker">身份<select id="rolePick"></select></label>
+    <label class="picker">演示老人<select id="heroPick"></select></label>
+    <div class="seg">
+      <button data-view="split" class="on">分屏演示</button>
+      <button data-view="elder">仅小程序</button>
+      <button data-view="console">仅工作台</button>
+    </div>
+    <button class="btn" id="btnReset">重置演示</button>
+  </div>
+</header>
+
+<main class="stage" id="stage">
+  <section class="pane pane-elder">
+    <div class="phone-wrap">
+      <div class="phone" id="phone"></div>
+      <div class="phone-shadow"></div>
+    </div>
+    <div class="foot">
+      <b>演示路径</b>：登录 → 说一句延安话 → 完成养老金认证 →<br>右侧工作台同步出现工单与办理过程
+    </div>
+  </section>
+
+  <section class="pane pane-console" id="console"></section>
+</main>
+
+<div class="drawer-mask" id="drawerMask"></div>
+<aside class="drawer" id="drawer">
+  <div class="drawer-head">
+    <h3 id="drawerTitle">详情</h3>
+    <button class="close" id="drawerClose">×</button>
+  </div>
+  <div class="drawer-body" id="drawerBody"></div>
+</aside>
+
+<div class="toast" id="toast"></div>
+<div class="loading" id="loading"><i class="spinner"></i><span>处理中…</span></div>
+
+<script src="js/data.js?v=20261205150948"></script>
+<script src="js/mock.js?v=20261205150948"></script>
+<script src="js/items.js?v=20261205150948"></script>
+<script src="js/api.js?v=20261206-workbench"></script>
+<script src="js/service-forms.js?v=20261206-workbench"></script>
+<script src="js/app.js?v=20261206-workbench"></script>
+</body>
+</html>

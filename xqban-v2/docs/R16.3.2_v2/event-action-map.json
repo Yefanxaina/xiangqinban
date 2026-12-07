@@ -1,0 +1,1896 @@
+[
+  {
+    "page": "call",
+    "role": "shared(doctor,elder,nurse)",
+    "act": "call-cam",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "call",
+    "role": "shared(doctor,elder,nurse)",
+    "act": "call-mute",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "call",
+    "role": "shared(doctor,elder,nurse)",
+    "act": "call-caption",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "call",
+    "role": "shared(doctor,elder,nurse)",
+    "act": "call-hangup",
+    "to": null,
+    "tab": null,
+    "target": "API.endCall",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.endCall",
+      "API.getV2Token",
+      "go",
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.endCall,API.getV2Token"
+  },
+  {
+    "page": "catalog",
+    "role": "shared(elder,family,village)",
+    "act": "catalog-item",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "catalog",
+      "getV2Token"
+    ],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "certFace",
+    "role": "elder",
+    "act": "face-skip",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call"
+    ],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "certIdentity",
+    "role": "elder",
+    "act": "cert-start",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "certIdentity",
+    "role": "elder",
+    "act": "cert-proxy",
+    "to": null,
+    "tab": null,
+    "target": "API.call",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.call",
+      "switchTab",
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.call,switchTab"
+  },
+  {
+    "page": "certResult",
+    "role": "elder",
+    "act": "speak-result",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "certResult",
+    "role": "elder",
+    "act": "tab",
+    "to": null,
+    "tab": "orders",
+    "target": "orders",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "certResult",
+    "role": "elder",
+    "act": "tab",
+    "to": null,
+    "tab": "home",
+    "target": "home",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "check-again",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "order-detail",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "dispatch-open",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "dispatch-assign",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "dispatch-done",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "dispatch-close",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "order-detail",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "check",
+    "role": "elder",
+    "act": "order-detail",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "call",
+      "catalogItem",
+      "clearToken"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "contact",
+    "role": "shared",
+    "act": "speak-page",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "family",
+    "role": "elder",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "family",
+    "role": "elder",
+    "act": "go",
+    "to": "contact",
+    "tab": null,
+    "target": "contact",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "familyHome",
+    "role": "family",
+    "act": "go",
+    "to": "certIdentity",
+    "tab": null,
+    "target": "certIdentity",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "familyHome",
+    "role": "family",
+    "act": "tab",
+    "to": null,
+    "tab": "orders",
+    "target": "orders",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "familyHome",
+    "role": "family",
+    "act": "service",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "familyHome",
+    "role": "family",
+    "act": "task",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "familyHome",
+    "role": "family",
+    "act": "tab",
+    "to": null,
+    "tab": "orders",
+    "target": "orders",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "familyHome",
+    "role": "family",
+    "act": "order-detail",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "familyMe",
+    "role": "family",
+    "act": "go",
+    "to": "help",
+    "tab": null,
+    "target": "help",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "familyMe",
+    "role": "family",
+    "act": "go",
+    "to": "about",
+    "tab": null,
+    "target": "about",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "familyOrders",
+    "role": "family",
+    "act": "go",
+    "to": "orderDetail",
+    "tab": null,
+    "target": "orderDetail",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "forgot",
+    "role": "shared",
+    "act": "send-code",
+    "to": null,
+    "tab": null,
+    "target": "API.call",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.call",
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.call,toast"
+  },
+  {
+    "page": "forgot",
+    "role": "shared",
+    "act": "reset",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "forgot",
+    "role": "shared",
+    "act": "go",
+    "to": "login",
+    "tab": null,
+    "target": "login",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "help",
+    "role": "shared(doctor,elder,family,nurse,village)",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "home",
+    "role": "elder",
+    "act": "go",
+    "to": "rescue",
+    "tab": null,
+    "target": "rescue",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "itemDetail",
+    "role": "shared(elder,family,village)",
+    "act": "item-submit",
+    "to": null,
+    "tab": null,
+    "target": "API.catalogItem",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.catalogItem",
+      "API.getV2Token",
+      "API.submitItem",
+      "go",
+      "toast"
+    ],
+    "api": [
+      "catalogItem"
+    ],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.catalogItem,API.getV2Token"
+  },
+  {
+    "page": "login",
+    "role": "shared",
+    "act": "login-tab",
+    "to": null,
+    "tab": "code",
+    "target": "code",
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "login",
+    "role": "shared",
+    "act": "login-tab",
+    "to": null,
+    "tab": "pwd",
+    "target": "pwd",
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "login",
+    "role": "shared",
+    "act": "send-code",
+    "to": null,
+    "tab": null,
+    "target": "API.call",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.call",
+      "toast"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.call,toast"
+  },
+  {
+    "page": "login",
+    "role": "shared",
+    "act": "login",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "login",
+    "role": "shared",
+    "act": "go",
+    "to": "register",
+    "tab": null,
+    "target": "register",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "login",
+    "role": "shared",
+    "act": "go",
+    "to": "forgot",
+    "tab": null,
+    "target": "forgot",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "login",
+    "role": "shared",
+    "act": "wx-login",
+    "to": null,
+    "tab": null,
+    "target": "switchTab",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab",
+      "toast"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:switchTab,toast"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "certIdentity",
+    "tab": null,
+    "target": "certIdentity",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "profile",
+    "tab": null,
+    "target": "profile",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "family",
+    "tab": null,
+    "target": "family",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "policyList",
+    "tab": null,
+    "target": "policyList",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "orders",
+    "tab": null,
+    "target": "orders",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "voice-nav",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "tutorial",
+    "tab": null,
+    "target": "tutorial",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "check",
+    "tab": null,
+    "target": "check",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "help",
+    "tab": null,
+    "target": "help",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "settings",
+    "tab": null,
+    "target": "settings",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "go",
+    "to": "about",
+    "tab": null,
+    "target": "about",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "me",
+    "role": "elder",
+    "act": "logout",
+    "to": null,
+    "tab": null,
+    "target": "API.clearToken",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.clearToken",
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.clearToken,go"
+  },
+  {
+    "page": "orders",
+    "role": "elder",
+    "act": "order-filter",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "orders",
+    "role": "elder",
+    "act": "order-detail",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "pick",
+    "role": "shared",
+    "act": "v2-call",
+    "to": null,
+    "tab": null,
+    "target": "API.startCall",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.startCall",
+      "go",
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.startCall,go"
+  },
+  {
+    "page": "pick",
+    "role": "shared",
+    "act": "call-cid",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "policyDetail",
+    "role": "elder",
+    "act": "speak-policy",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "policyDetail",
+    "role": "elder",
+    "act": "voice",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "policyList",
+    "role": "elder",
+    "act": "policy-sync",
+    "to": null,
+    "tab": null,
+    "target": "API.call",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.call",
+      "toast"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.call,toast"
+  },
+  {
+    "page": "policyList",
+    "role": "elder",
+    "act": "policy-tag",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "policyList",
+    "role": "elder",
+    "act": "policy",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "policyList",
+    "role": "elder",
+    "act": "speak-policy",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "progress",
+    "role": "shared(elder,family,village)",
+    "act": "transfer",
+    "to": null,
+    "tab": null,
+    "target": "API.transferOrder",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.transferOrder",
+      "go",
+      "toast"
+    ],
+    "api": [
+      "checklist",
+      "orderProgress"
+    ],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.transferOrder,go"
+  },
+  {
+    "page": "register",
+    "role": "shared",
+    "act": "send-code",
+    "to": null,
+    "tab": null,
+    "target": "API.call",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "API.call",
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:API.call,toast"
+  },
+  {
+    "page": "register",
+    "role": "shared",
+    "act": "register",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "register",
+    "role": "shared",
+    "act": "go",
+    "to": "login",
+    "tab": null,
+    "target": "login",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "rescue",
+    "role": "shared",
+    "act": "tab",
+    "to": null,
+    "tab": "home",
+    "target": "home",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [
+      "createEmergency",
+      "getV2Token"
+    ],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "services",
+    "role": "elder",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "services",
+    "role": "elder",
+    "act": "go",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "services",
+    "role": "elder",
+    "act": "tab",
+    "to": null,
+    "tab": "orders",
+    "target": "orders",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "services",
+    "role": "elder",
+    "act": "order-detail",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "services",
+    "role": "elder",
+    "act": "go",
+    "to": "policyList",
+    "tab": null,
+    "target": "policyList",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "services",
+    "role": "elder",
+    "act": "go",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "settings",
+    "role": "elder",
+    "act": "toggle-big",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "settings",
+    "role": "elder",
+    "act": "toggle-big",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "settings",
+    "role": "elder",
+    "act": "reset-demo",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "sign",
+    "role": "shared",
+    "act": "sign-play",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "staffHome",
+    "role": "shared(doctor,nurse)",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "staffHome",
+    "role": "shared(doctor,nurse)",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "staffHome",
+    "role": "shared(doctor,nurse)",
+    "act": "tab",
+    "to": null,
+    "tab": "staffTasks",
+    "target": "staffTasks",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "staffMe",
+    "role": "shared(doctor,nurse,village)",
+    "act": "go",
+    "to": "help",
+    "tab": null,
+    "target": "help",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "call"
+    ],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "staffMe",
+    "role": "shared(doctor,nurse,village)",
+    "act": "go",
+    "to": "about",
+    "tab": null,
+    "target": "about",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "call"
+    ],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "staffTasks",
+    "role": "shared(doctor,nurse)",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "staffTasks",
+    "role": "shared(doctor,nurse)",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "task",
+    "role": "elder",
+    "act": "go",
+    "to": "certIdentity",
+    "tab": null,
+    "target": "certIdentity",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "task",
+    "role": "elder",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "task",
+    "role": "elder",
+    "act": "task-run",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "task",
+    "role": "elder",
+    "act": "task-run",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "task",
+    "role": "elder",
+    "act": "voice",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "taskResult",
+    "role": "elder",
+    "act": "speak-task",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "taskResult",
+    "role": "elder",
+    "act": "tab",
+    "to": null,
+    "tab": "orders",
+    "target": "orders",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "taskResult",
+    "role": "elder",
+    "act": "tab",
+    "to": null,
+    "tab": "home",
+    "target": "home",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "tasks",
+    "role": "elder",
+    "act": "voice",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "tasks",
+    "role": "elder",
+    "act": "task",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "tutorial",
+    "role": "elder",
+    "act": "tut-speak",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "tutorial",
+    "role": "elder",
+    "act": "tut-speak",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "villageHome",
+    "role": "village",
+    "act": "go",
+    "to": "tasks",
+    "tab": null,
+    "target": "tasks",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "villageHome",
+    "role": "village",
+    "act": "go",
+    "to": "policyList",
+    "tab": null,
+    "target": "policyList",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "villageHome",
+    "role": "village",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "villageHome",
+    "role": "village",
+    "act": "tab",
+    "to": null,
+    "tab": "orders",
+    "target": "orders",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "switchTab"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "villageHome",
+    "role": "village",
+    "act": "call",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "villageHome",
+    "role": "village",
+    "act": "go",
+    "to": "posts",
+    "tab": null,
+    "target": "posts",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "villageOrders",
+    "role": "village",
+    "act": "go",
+    "to": "orderDetail",
+    "tab": null,
+    "target": "orderDetail",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "navigates"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "voice-go",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "say",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "voice",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "voice-text",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "say",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "voice-text",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "back",
+    "to": null,
+    "tab": null,
+    "target": "back",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "back"
+    ],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:back"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "fill-text",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "text-submit",
+    "to": null,
+    "tab": null,
+    "target": "toast",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "toast"
+    ],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:toast"
+  },
+  {
+    "page": "voice",
+    "role": "elder",
+    "act": "voice",
+    "to": null,
+    "tab": null,
+    "target": "go",
+    "handler": "delegated(case)",
+    "handlerCalls": [
+      "go"
+    ],
+    "api": [
+      "call"
+    ],
+    "demo": true,
+    "verdict": "已实现(事件存在)",
+    "status": "acts:go"
+  },
+  {
+    "page": "voiceNav",
+    "role": "elder",
+    "act": "vn-exit",
+    "to": null,
+    "tab": null,
+    "target": null,
+    "handler": "delegated(case)",
+    "handlerCalls": [],
+    "api": [],
+    "demo": false,
+    "verdict": "已实现(事件存在)",
+    "status": "handler-noop?"
+  }
+]

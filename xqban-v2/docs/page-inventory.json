@@ -1,0 +1,628 @@
+[
+  {
+    "id": "PAGES.about",
+    "name": "about",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 20
+  },
+  {
+    "id": "PAGES.call",
+    "name": "call",
+    "role": "doctor",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "call-cam",
+      "call-caption",
+      "call-hangup",
+      "call-mute"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 23
+  },
+  {
+    "id": "PAGES.catalog",
+    "name": "catalog",
+    "role": "family",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "catalog-item"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 26
+  },
+  {
+    "id": "PAGES.certFace",
+    "name": "certFace",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "face-skip"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 28
+  },
+  {
+    "id": "PAGES.certIdentity",
+    "name": "certIdentity",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "cert-proxy",
+      "cert-start"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 31
+  },
+  {
+    "id": "PAGES.certResult",
+    "name": "certResult",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-result",
+      "tab"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 50
+  },
+  {
+    "id": "PAGES.certSubmit",
+    "name": "certSubmit",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 14
+  },
+  {
+    "id": "PAGES.check",
+    "name": "check",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "check-again"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 23
+  },
+  {
+    "id": "PAGES.contact",
+    "name": "contact",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-page"
+    ],
+    "routes": [],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 40
+  },
+  {
+    "id": "PAGES.family",
+    "name": "family",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go"
+    ],
+    "routes": [
+      "contact"
+    ],
+    "dataSource": "static",
+    "lines": 18
+  },
+  {
+    "id": "PAGES.familyHome",
+    "name": "familyHome",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "order-detail",
+      "service",
+      "tab",
+      "task"
+    ],
+    "routes": [
+      "certIdentity"
+    ],
+    "dataSource": "static",
+    "lines": 76
+  },
+  {
+    "id": "PAGES.familyMe",
+    "name": "familyMe",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "about",
+      "help"
+    ],
+    "dataSource": "static",
+    "lines": 33
+  },
+  {
+    "id": "PAGES.familyOrders",
+    "name": "familyOrders",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "orderDetail"
+    ],
+    "dataSource": "static",
+    "lines": 20
+  },
+  {
+    "id": "PAGES.forgot",
+    "name": "forgot",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "reset",
+      "send-code"
+    ],
+    "routes": [
+      "login"
+    ],
+    "dataSource": "static",
+    "lines": 36
+  },
+  {
+    "id": "PAGES.help",
+    "name": "help",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 13
+  },
+  {
+    "id": "PAGES.home",
+    "name": "home",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "rescue"
+    ],
+    "dataSource": "static",
+    "lines": 25
+  },
+  {
+    "id": "PAGES.itemDetail",
+    "name": "itemDetail",
+    "role": "family",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "item-submit"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 29
+  },
+  {
+    "id": "PAGES.login",
+    "name": "login",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "login",
+      "login-tab",
+      "send-code",
+      "wx-login"
+    ],
+    "routes": [
+      "forgot",
+      "register"
+    ],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 47
+  },
+  {
+    "id": "PAGES.me",
+    "name": "me",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "logout",
+      "voice-nav"
+    ],
+    "routes": [
+      "about",
+      "certIdentity",
+      "check",
+      "family",
+      "help",
+      "orders",
+      "policyList",
+      "profile",
+      "settings",
+      "tutorial"
+    ],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 40
+  },
+  {
+    "id": "PAGES.orderDetail",
+    "name": "orderDetail",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 66
+  },
+  {
+    "id": "PAGES.orders",
+    "name": "orders",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "order-detail",
+      "order-filter"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 32
+  },
+  {
+    "id": "PAGES.pick",
+    "name": "pick",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call-cid",
+      "v2-call"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 43
+  },
+  {
+    "id": "PAGES.policyDetail",
+    "name": "policyDetail",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-policy",
+      "voice"
+    ],
+    "routes": [],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 58
+  },
+  {
+    "id": "PAGES.policyList",
+    "name": "policyList",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "policy",
+      "policy-sync",
+      "policy-tag",
+      "speak-policy"
+    ],
+    "routes": [],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 32
+  },
+  {
+    "id": "PAGES.profile",
+    "name": "profile",
+    "role": "nurse",
+    "hasMount": false,
+    "apis": [],
+    "acts": [],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 20
+  },
+  {
+    "id": "PAGES.progress",
+    "name": "progress",
+    "role": "family",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "transfer"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 63
+  },
+  {
+    "id": "PAGES.register",
+    "name": "register",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go",
+      "register",
+      "send-code"
+    ],
+    "routes": [
+      "login"
+    ],
+    "dataSource": "static",
+    "lines": 15
+  },
+  {
+    "id": "PAGES.rescue",
+    "name": "rescue",
+    "role": "family",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "tab"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 31
+  },
+  {
+    "id": "PAGES.services",
+    "name": "services",
+    "role": "doctor",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go",
+      "order-detail",
+      "service",
+      "tab",
+      "task"
+    ],
+    "routes": [
+      "policyList"
+    ],
+    "dataSource": "static",
+    "lines": 97
+  },
+  {
+    "id": "PAGES.settings",
+    "name": "settings",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "reset-demo",
+      "toggle-big"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 23
+  },
+  {
+    "id": "PAGES.sign",
+    "name": "sign",
+    "role": "family",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "sign-play"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 27
+  },
+  {
+    "id": "PAGES.staffHome",
+    "name": "staffHome",
+    "role": "doctor",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "tab"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 74
+  },
+  {
+    "id": "PAGES.staffMe",
+    "name": "staffMe",
+    "role": "doctor",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "about",
+      "help"
+    ],
+    "dataSource": "static",
+    "lines": 27
+  },
+  {
+    "id": "PAGES.staffTasks",
+    "name": "staffTasks",
+    "role": "doctor",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 40
+  },
+  {
+    "id": "PAGES.task",
+    "name": "task",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go",
+      "task-run",
+      "voice"
+    ],
+    "routes": [
+      "certIdentity"
+    ],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 36
+  },
+  {
+    "id": "PAGES.taskResult",
+    "name": "taskResult",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "speak-task",
+      "tab"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 29
+  },
+  {
+    "id": "PAGES.tasks",
+    "name": "tasks",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "task",
+      "voice"
+    ],
+    "routes": [],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 36
+  },
+  {
+    "id": "PAGES.tutorial",
+    "name": "tutorial",
+    "role": "elder",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "tut-speak"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 24
+  },
+  {
+    "id": "PAGES.villageHome",
+    "name": "villageHome",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "call",
+      "go",
+      "tab"
+    ],
+    "routes": [
+      "policyList",
+      "posts",
+      "tasks"
+    ],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 59
+  },
+  {
+    "id": "PAGES.villageOrders",
+    "name": "villageOrders",
+    "role": "village",
+    "hasMount": false,
+    "apis": [],
+    "acts": [
+      "go"
+    ],
+    "routes": [
+      "orderDetail"
+    ],
+    "dataSource": "static",
+    "lines": 28
+  },
+  {
+    "id": "PAGES.voice",
+    "name": "voice",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "back",
+      "fill-text",
+      "say",
+      "text-submit",
+      "voice",
+      "voice-go",
+      "voice-text"
+    ],
+    "routes": [],
+    "dataSource": "demo(D/MOCK)",
+    "lines": 69
+  },
+  {
+    "id": "PAGES.voiceNav",
+    "name": "voiceNav",
+    "role": "elder",
+    "hasMount": true,
+    "apis": [],
+    "acts": [
+      "vn-exit"
+    ],
+    "routes": [],
+    "dataSource": "static",
+    "lines": 22
+  }
+]

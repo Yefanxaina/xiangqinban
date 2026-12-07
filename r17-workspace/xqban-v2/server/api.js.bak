@@ -1,0 +1,563 @@
+'use strict';
+/**
+ * 乡亲办 v2 · 业务 API（按 工程交付/03-REST接口契约.md 实现）
+ * 约束由数据库 + 本层双重保证；所有状态变更走事务并写 status_log。
+ */
+const { tx, all, get, run } = require('./db');
+
+// ---------------- 基础工具 ----------------
+let seq = 0;
+const nextNo = (prefix) => `${prefix}${Date.now().toString().slice(-9)}${String(++seq).padStart(3, '0')}`;
+const now = () => Date.now();
+
+class ApiError extends Error {
+  constructor(status, message) { super(message); this.status = status; }
+}
+const bad = (m) => new ApiError(422, m);
+const conflict = (m) => new ApiError(409, m);
+const forbidden = (m) => new ApiError(403, m);
+const notFound = (m) => new ApiError(404, m);
+
+const getUser = (id) => get('SELECT * FROM app_user WHERE id = ?', id);
+const getOrder = (no) => get('SELECT * FROM service_order WHERE no = ?', no);
+
+function logStatus(orderNo, from, to, actor, role, reason) {
+  run('INSERT INTO status_log(id,order_no,from_state,to_state,actor_id,actor_role,reason,at) VALUES(?,?,?,?,?,?,?,?)',
+    nextNo('SL'), orderNo, from, to, actor, role, reason || null, now());
+}
+function logEvent(orderNo, type, actor, payload) {
+  run('INSERT INTO order_event(id,order_no,event_type,actor_id,payload,at) VALUES(?,?,?,?,?,?)',
+    nextNo('EV'), orderNo, type, actor, payload ? JSON.stringify(payload) : null, now());
+}
+function touchOrder(no, fields) {
+  const keys = Object.keys(fields);
+  const sql = `UPDATE service_order SET ${keys.map((k) => `${k} = ?`).join(', ')}, updated_at = ? WHERE no = ?`;
+  run(sql, ...keys.map((k) => fields[k]), now(), no);
+}
+
+/** 家属访问老人数据：校验授权（角色 + 对象 + scope + 有效期 + 撤销） */
+function assertElderAccess(actor, elderId, scope) {
+  if (['village', 'agent', 'doctor', 'nurse', 'town'].includes(actor.role)) return;
+  if (actor.role === 'elder') {
+    if (actor.elderId && actor.elderId !== elderId) throw forbidden('只能访问本人数据');
+    return;
+  }
+  if (actor.role === 'family') {
+    const a = get(`SELECT * FROM family_authorization WHERE elder_id=? AND user_id=? AND status='active'`, elderId, actor.id);
+    if (!a) { audit(actor, elderId, scope, '授权不存在'); throw forbidden('未授权访问该老人数据'); }
+    if (a.valid_to < now()) { audit(actor, elderId, scope, '授权已过期'); throw forbidden('授权已过期'); }
+    if (scope === 'view_health' && !String(a.scope).includes('view_health')) {
+      audit(actor, elderId, scope, 'scope 不含健康数据');
+      throw forbidden('无健康数据权限');
+    }
+    return;
+  }
+  throw forbidden('角色无权访问');
+}
+function audit(actor, elderId, scope, reason) {
+  run('INSERT INTO access_audit(id,actor_id,actor_role,target_elder,field_scope,reason,at) VALUES(?,?,?,?,?,?,?)',
+    nextNo('AU'), actor.id, actor.role, elderId, scope, reason, now());
+}
+
+// ---------------- 路由表 ----------------
+const routes = [];
+const R = (method, path, roles, handler) => routes.push({ method, path, roles, handler });
+
+// 认证
+R('POST', '/api/v1/auth/login', null, (ctx) => {
+  const { phone } = ctx.body;
+  const u = get('SELECT * FROM app_user WHERE phone = ?', phone);
+  if (!u) throw notFound('账号不存在');
+  run('UPDATE app_user SET last_login_at=? WHERE id=?', now(), u.id);
+  return { token: `xqb.${u.id}`, user: { id: u.id, name: u.name, role: u.role, org: u.org } };
+});
+
+R('GET', '/api/v1/me', ['elder', 'family', 'village', 'agent', 'doctor', 'nurse', 'town'], (ctx) => {
+  const u = getUser(ctx.actor.id);
+  return { id: u.id, name: u.name, role: u.role, org: u.org };
+});
+
+// ---------------- 工单 ----------------
+R('POST', '/api/v1/orders', ['elder', 'family', 'village', 'agent'], (ctx) => {
+  const { elderId, itemCode, itemName, line, source, rawText, asrConfidence } = ctx.body;
+  const e = get('SELECT * FROM elder WHERE id = ?', elderId);
+  if (!e) throw bad('老人不存在');
+  if (ctx.actor.role === 'family') assertElderAccess(ctx.actor, elderId, 'operate');
+
+  const no = nextNo('XQB');
+  tx(() => {
+    run(`INSERT INTO service_order(no,elder_id,item_code,item_name,line,source,platform_state,
+         business_conclusion,result_source,ledger_conclusion,created_at,updated_at,promise_deadline)
+         VALUES(?,?,?,?,?,?,?,?,?,?,?,?,?)`,
+      no, elderId, itemCode, itemName || itemCode, line || 'medical', source || 'voice',
+      'pending_accept', 'unknown', 'mock', 'follow_up', now(), now(), now() + 3 * 86400000);
+    logStatus(no, '-', 'pending_accept', ctx.actor.id, ctx.actor.role, '发起诉求');
+    if (rawText) {
+      run('INSERT INTO ai_intent_record(id,order_no,elder_id,asr_text,asr_confidence,model_version,at) VALUES(?,?,?,?,?,?,?)',
+        nextNo('AI'), no, elderId, rawText, asrConfidence || null, 'yanan-asr-v1.2', now());
+    }
+  });
+  return { orderNo: no, platformState: 'pending_accept' };
+});
+
+R('GET', '/api/v1/orders', ['elder', 'family', 'village', 'agent', 'doctor', 'nurse', 'town'], (ctx) => {
+  const { state, limit } = ctx.query;
+  const rows = state
+    ? all('SELECT * FROM service_order WHERE platform_state = ? ORDER BY created_at DESC LIMIT ?', state, Number(limit) || 50)
+    : all('SELECT * FROM service_order ORDER BY created_at DESC LIMIT ?', Number(limit) || 50);
+  return { total: rows.length, items: rows.map(mapOrder) };
+});
+
+const mapOrder = (o) => ({
+  no: o.no, elderId: o.elder_id, itemName: o.item_name, line: o.line, source: o.source,
+  platformState: o.platform_state,
+  businessConclusion: o.business_conclusion,
+  resultSource: o.result_source,
+  evidenceVerified: !!o.evidence_verified,
+  ledgerConclusion: o.ledger_conclusion,
+  closedScope: o.closed_scope,
+  assignee: o.assignee_name,
+  createdAt: o.created_at,
+  promiseDeadline: o.promise_deadline,
+  demo: o.result_source === 'mock',
+});
+
+R('GET', '/api/v1/orders/:no', ['elder', 'family', 'village', 'agent', 'doctor', 'nurse', 'town'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  const events = all('SELECT * FROM order_event WHERE order_no=? ORDER BY at', o.no);
+  const logs = all('SELECT * FROM status_log WHERE order_no=? ORDER BY at', o.no);
+  const ev = all('SELECT * FROM evidence WHERE order_no=? ORDER BY uploaded_at', o.no);
+  return {
+    order: mapOrder(o),
+    events: events.map((x) => ({ type: x.event_type, actor: x.actor_id, at: x.at, payload: x.payload })),
+    timeline: logs.map((x) => ({ from: x.from_state, to: x.to_state, actor: x.actor_id, at: x.at, reason: x.reason })),
+    evidence: ev.map((x) => ({ id: x.id, type: x.type, verified: !!x.verified, at: x.uploaded_at })),
+  };
+});
+
+R('POST', '/api/v1/orders/:no/accept', ['village', 'agent'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  if (o.platform_state !== 'pending_accept') throw conflict(`当前状态 ${o.platform_state} 不可接单`);
+  tx(() => {
+    // 原子抢占：只有仍在待受理的工单才能被改，避免两人同时接单
+    const upd = run(`UPDATE service_order SET platform_state='processing', assignee_id=?, assignee_name=?, assigned_at=?, updated_at=?
+                     WHERE no=? AND platform_state='pending_accept'`,
+      ctx.actor.id, ctx.actor.name, now(), now(), o.no);
+    if (!upd.changes) throw conflict('工单已被他人接单');
+    run('INSERT INTO dispatch(id,order_no,to_user,to_name,by_user,at,accept_at) VALUES(?,?,?,?,?,?,?)',
+      nextNo('DP'), o.no, ctx.actor.id, ctx.actor.name, ctx.actor.id, now(), now());
+    logStatus(o.no, 'pending_accept', 'processing', ctx.actor.id, ctx.actor.role, '接单');
+    logEvent(o.no, 'accept', ctx.actor.id);
+  });
+  return { platformState: 'processing' };
+});
+
+R('POST', '/api/v1/orders/:no/need-materials', ['village', 'agent'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  if (!['processing'].includes(o.platform_state)) throw conflict('当前状态不可转待补材料');
+  tx(() => {
+    touchOrder(o.no, { platform_state: 'need_materials' });
+    logStatus(o.no, 'processing', 'need_materials', ctx.actor.id, ctx.actor.role, '材料不全');
+    logEvent(o.no, 'return', ctx.actor.id, { missing: ctx.body.missing || [] });
+  });
+  return { platformState: 'need_materials' };
+});
+
+R('POST', '/api/v1/orders/:no/materials-complete', ['village', 'agent'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  if (o.platform_state !== 'need_materials') throw conflict('当前状态不在待补材料');
+  tx(() => {
+    touchOrder(o.no, { platform_state: 'processing' });
+    logStatus(o.no, 'need_materials', 'processing', ctx.actor.id, ctx.actor.role, '材料补齐');
+    logEvent(o.no, 'material_added', ctx.actor.id, { note: ctx.body.note || null });
+  });
+  return { platformState: 'processing' };
+});
+
+R('POST', '/api/v1/orders/:no/submit-external', ['village', 'agent'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  if (!['processing'].includes(o.platform_state)) throw conflict('当前状态不可提交外部');
+  const logId = nextNo('EXT');
+  tx(() => {
+    touchOrder(o.no, { platform_state: 'awaiting_external', business_conclusion: 'pending', result_source: 'mock' });
+    run(`INSERT INTO external_request_log(id,order_no,adapter,endpoint,request_masked,response_masked,result_source,status_code,idempotency_key,at)
+         VALUES(?,?,?,?,?,?,?,?,?,?)`,
+      logId, o.no, ctx.body.adapter || 'generic', '/submit', JSON.stringify({ ref: ctx.body.payloadRef || null }), null, 'mock', 200, null, now());
+    logStatus(o.no, 'processing', 'awaiting_external', ctx.actor.id, ctx.actor.role, '提交外部（模拟）');
+    logEvent(o.no, 'submit_external', ctx.actor.id, { adapter: ctx.body.adapter });
+  });
+  return { platformState: 'awaiting_external', businessConclusion: 'pending', resultSource: 'mock', demo: true, requestLogId: logId };
+});
+
+R('POST', '/api/v1/orders/:no/external-callback', ['village', 'agent', 'town'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  const key = ctx.body.idempotencyKey || ctx.idempotencyKey;
+  const fingerprint = JSON.stringify({ c: ctx.body.conclusion || 'pending', s: ctx.body.resultSource || 'mock' });
+  if (key) {
+    const dup = get('SELECT * FROM external_request_log WHERE idempotency_key = ?', key);
+    if (dup) {
+      if (dup.request_masked && dup.request_masked !== fingerprint) {
+        throw conflict('同一幂等键对应不同请求体，已拒绝');
+      }
+      return { duplicated: true, resultSource: dup.result_source, at: dup.at };
+    }
+  }
+  if (o.platform_state === 'done') throw conflict('工单已办结，拒绝迟到的外部回调');
+  if (o.platform_state === 'terminated') throw conflict('工单已终止，拒绝外部回调');
+  if (o.platform_state !== 'awaiting_external') throw conflict('当前状态不在待外部确认');
+  const conclusion = ctx.body.conclusion || 'pending';
+  const source = ctx.body.resultSource || 'mock';
+  tx(() => {
+    touchOrder(o.no, { business_conclusion: conclusion, result_source: source });
+    run(`INSERT INTO external_request_log(id,order_no,adapter,endpoint,request_masked,response_masked,result_source,status_code,idempotency_key,at)
+         VALUES(?,?,?,?,?,?,?,?,?,?)`,
+      nextNo('EXT'), o.no, 'callback', '/callback', fingerprint, null, source, 200, key || null, now());
+    logEvent(o.no, 'external_result', ctx.actor.id, { conclusion, source });
+  });
+  return {
+    businessConclusion: conclusion,
+    resultSource: source,
+    demo: source === 'mock',
+    allowedToClose: source !== 'mock' && conclusion === 'success',
+  };
+});
+
+R('POST', '/api/v1/evidence', ['village', 'agent', 'family'], (ctx) => {
+  const { orderNo, type, fileRef, watermark, mime, size } = ctx.body;
+  if (!orderNo || !fileRef) throw bad('缺少工单号或文件');
+  const ALLOW = ['material', 'receipt', 'service_photo', 'signature', 'payment', 'other'];
+  if (type && !ALLOW.includes(type)) throw bad('证据类型不合法');
+  const MIME = ['image/jpeg', 'image/png', 'image/webp', 'application/pdf'];
+  if (mime && !MIME.includes(mime)) throw bad('只允许 jpg/png/webp/pdf');
+  if (size != null && Number(size) > 5 * 1024 * 1024) throw bad('单个文件不能超过 5MB');
+  const order = getOrder(orderNo);
+  if (!order) throw notFound('工单不存在');
+  const id = nextNo('EV');
+  run('INSERT INTO evidence(id,order_no,type,file_ref,uploader,uploaded_at,watermark,verified) VALUES(?,?,?,?,?,?,?,0)',
+    id, orderNo, type || 'material', fileRef, ctx.actor.id, now(), watermark || null);
+  logEvent(orderNo, 'material_added', ctx.actor.id, { evidenceId: id, type: type || 'material' });
+  return { evidenceId: id, verified: false };
+});
+
+R('GET', '/api/v1/evidence/:id', ['village', 'agent', 'family', 'elder'], (ctx) => {
+  const e = get('SELECT * FROM evidence WHERE id = ?', ctx.params.id);
+  if (!e) throw notFound('证据不存在');
+  const o = getOrder(e.order_no);
+  if (!o) throw notFound('工单不存在');
+  // 家属/老人：只能看自己关联工单的证据
+  if (ctx.actor.role === 'family' || ctx.actor.role === 'elder') {
+    assertElderAccess(ctx.actor, o.elder_id, 'view_basic');
+    audit(ctx.actor, o.elder_id, 'evidence', '查看证据 ' + e.id);
+  }
+  return { id: e.id, orderNo: e.order_no, type: e.type, verified: !!e.verified, at: e.uploaded_at, watermark: e.watermark };
+});
+
+R('POST', '/api/v1/evidence/:id/verify', ['village'], (ctx) => {
+  const e = get('SELECT * FROM evidence WHERE id = ?', ctx.params.id);
+  if (!e) throw notFound('证据不存在');
+  run('UPDATE evidence SET verified=1, verifier=?, verified_at=? WHERE id=?', ctx.actor.id, now(), e.id);
+  return { verified: true };
+});
+
+R('POST', '/api/v1/orders/:no/complete', ['village', 'agent'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  if (['done', 'terminated'].includes(o.platform_state)) throw conflict('工单已结束');
+  const { businessConclusion, resultSource, evidenceId, closedScope, closeReasonCode } = ctx.body;
+
+  const dbConclusion = businessConclusion || 'na';
+  const dbSource = resultSource || 'manual';
+
+  // 任何办结都需要一条已核验证据（数据库 CHECK 同样要求）
+  const ev = evidenceId ? get('SELECT * FROM evidence WHERE id = ? AND order_no = ?', evidenceId, o.no) : null;
+  if (!ev) throw bad('办结必须关联证据');
+  if (!ev.verified) throw bad('证据尚未核验，不能办结');
+  if (dbConclusion === 'success' && dbSource === 'mock') throw bad('模拟结果不能作为业务已办结');
+  if (dbConclusion === 'success' && dbSource === 'manual' && !ev.verified) throw bad('人工登记需已核验凭据');
+  const needLedger = closedScope || closeReasonCode;
+
+  tx(() => {
+    touchOrder(o.no, {
+      platform_state: 'done',
+      business_conclusion: dbConclusion,
+      result_source: dbSource,
+      evidence_verified: 1,
+      ledger_conclusion: needLedger ? 'closed' : 'assisted',
+      closed_scope: closedScope || null,
+      close_reason_code: closeReasonCode || null,
+      closed_at: now(),
+    });
+    logStatus(o.no, o.platform_state, 'done', ctx.actor.id, ctx.actor.role, `办结（${dbConclusion}/${dbSource}）`);
+    logEvent(o.no, 'elder_confirm', ctx.actor.id, { conclusion: dbConclusion });
+  });
+  return { platformState: 'done', businessConclusion: dbConclusion, resultSource: dbSource, demo: dbSource === 'mock' };
+});
+
+R('POST', '/api/v1/orders/:no/terminate', ['village'], (ctx) => {
+  const o = getOrder(ctx.params.no);
+  if (!o) throw notFound('工单不存在');
+  if (!ctx.body.reasonCode) throw bad('终止必须填写原因码');
+  tx(() => {
+    touchOrder(o.no, { platform_state: 'terminated', terminate_reason: ctx.body.reasonCode, closed_at: now() });
+    logStatus(o.no, o.platform_state, 'terminated', ctx.actor.id, ctx.actor.role, ctx.body.reasonCode);
+    logEvent(o.no, 'reject', ctx.actor.id, { reason: ctx.body.reasonCode });
+  });
+  return { platformState: 'terminated' };
+});
+
+// ---------------- 医保台账 ----------------
+R('GET', '/api/v1/insurance/households', ['village', 'agent', 'town'], (ctx) => {
+  const year = Number(ctx.query.year) || 2027;
+  return { items: all('SELECT * FROM insurance_household WHERE year = ? ORDER BY household_no', year) };
+});
+
+R('POST', '/api/v1/insurance/households/import', ['village'], (ctx) => {
+  const { year = 2027, sourceOrg, authorizationRef, count } = ctx.body;
+  if (!sourceOrg) throw bad('缺少名单来源');
+  return {
+    imported: count || 0, resultSource: 'mock', demo: true,
+    note: `名单已导入（演示）· 来源：${sourceOrg} · 授权依据：${authorizationRef || '未填写'}`,
+    year,
+  };
+});
+
+R('GET', '/api/v1/insurance/households/:id/summary', ['village', 'agent', 'town'], (ctx) => {
+  const h = get('SELECT * FROM insurance_household WHERE id = ?', ctx.params.id);
+  if (!h) throw notFound('户不存在');
+  const rows = all('SELECT * FROM insurance_person_record WHERE household_id = ?', h.id);
+  const OPEN_CODES = ['unreachable', 'pending_payment'];
+  const cnt = (codes) => rows.filter((r) => codes.includes(r.conclusion_code)).length;
+  const openCnt = rows.filter((r) => !r.conclusion_code || OPEN_CODES.includes(r.conclusion_code)).length;
+  const verified = rows.length - openCnt;
+  const paid = cnt(['resident_paid']);
+  const noNeed = cnt(['employee_insured', 'out_migrated', 'deceased']);
+  return {
+    household: { id: h.id, no: h.household_no, year: h.year, memberTotal: rows.length },
+    counts: { verified, paid, noNeed, open: openCnt },
+    sumOk: rows.length === verified + openCnt,
+    records: rows.map((r) => ({ id: r.id, name: r.person_name, type: r.insure_type, conclusion: r.conclusion_code, closedScope: r.closed_scope })),
+  };
+});
+
+R('POST', '/api/v1/insurance/records/:id/verify', ['village', 'agent'], (ctx) => {
+  const r = get('SELECT * FROM insurance_person_record WHERE id = ?', ctx.params.id);
+  if (!r) throw notFound('记录不存在');
+  const { insureType, verifyMethod, conclusionCode, closedScope, evidenceId, note } = ctx.body;
+  const allowed = ['resident_paid', 'resident_subsidized', 'employee_insured', 'out_migrated', 'deceased', 'refused', 'unreachable', 'pending_payment'];
+  if (!allowed.includes(conclusionCode)) throw bad('结论码不合法');
+  if (['resident_paid', 'resident_subsidized', 'deceased'].includes(conclusionCode) && !evidenceId) {
+    throw bad('该结论需要上传凭据');
+  }
+  tx(() => {
+    run(`UPDATE insurance_person_record SET insure_type=?, verify_method=?, conclusion_code=?, closed_scope=?, handled_by=?, handled_at=?, evidence_id=?, note=?, updated_at=? WHERE id=?`,
+      insureType || 'unknown', verifyMethod || 'door', conclusionCode,
+      closedScope || 'this_round', ctx.actor.id, now(), evidenceId || null, note || null, now(), r.id);
+    const rows = all('SELECT * FROM insurance_person_record WHERE household_id = ?', r.household_id);
+    const OPEN = ['unreachable', 'pending_payment'];
+    const verified = rows.filter((x) => x.conclusion_code && !OPEN.includes(x.conclusion_code)).length;
+    run('UPDATE insurance_household SET verified_cnt=?, paid_cnt=?, no_need_cnt=?, open_cnt=?, updated_at=? WHERE id=?',
+      verified,
+      rows.filter((x) => x.conclusion_code === 'resident_paid').length,
+      rows.filter((x) => ['employee_insured', 'out_migrated', 'deceased'].includes(x.conclusion_code)).length,
+      rows.filter((x) => !x.conclusion_code || OPEN.includes(x.conclusion_code)).length,
+      now(), r.household_id);
+  });
+  return {
+    conclusionCode,
+    ledgerConclusion: 'closed',
+    businessConclusion: conclusionCode === 'employee_insured' ? 'na' : 'pending',
+    resultSource: 'manual',
+    demo: false,
+    note: conclusionCode === 'employee_insured' ? '已参加职工医保，无需重复参保（不写缴费成功）' : null,
+  };
+});
+
+R('POST', '/api/v1/insurance/records/:id/close', ['village'], (ctx) => {
+  const r = get('SELECT * FROM insurance_person_record WHERE id = ?', ctx.params.id);
+  if (!r) throw notFound('记录不存在');
+  if (r.conclusion_code === 'unreachable') throw bad('无法联系的记录不允许销号，应保持待跟进');
+  if (!ctx.body.closeReasonCode || !ctx.body.evidenceId) throw bad('销号需要原因码与证据');
+  tx(() => {
+    run('UPDATE insurance_person_record SET closed_scope=?, note=?, updated_at=? WHERE id=?',
+      ctx.body.closedScope || 'this_round', ctx.body.note || null, now(), r.id);
+  });
+  return { closed: true, closedScope: ctx.body.closedScope || 'this_round' };
+});
+
+// ---------------- 代买代送 ----------------
+R('POST', '/api/v1/purchase/orders', ['elder', 'family', 'village', 'agent'], (ctx) => {
+  const { orderNo } = ctx.body;
+  const o = getOrder(orderNo);
+  if (!o) throw notFound('关联工单不存在');
+  const id = nextNo('PO');
+  run('INSERT INTO purchase_order(id,order_no,status,created_at) VALUES(?,?,?,?)', id, orderNo, 'quoting', now());
+  return { purchaseId: id, status: 'quoting' };
+});
+
+const mapPurchase = (p) => {
+  const items = all('SELECT * FROM purchase_order_item WHERE purchase_id = ?', p.id);
+  const pays = all('SELECT * FROM purchase_payment WHERE purchase_id = ? ORDER BY at', p.id);
+  const paid = pays.filter((x) => x.kind === 'pay' || x.kind === 'supplement').reduce((s, x) => s + x.amount, 0);
+  const refunded = pays.filter((x) => x.kind === 'refund').reduce((s, x) => s + x.amount, 0);
+  return {
+    id: p.id,
+    orderNo: p.order_no,
+    status: p.status,
+    quoteAmount: p.quote_amount || 0,
+    paidAmount: paid,
+    refundedAmount: refunded,
+    diff: paid - refunded - (p.quote_amount || 0),
+    confirmedAt: p.confirmed_at,
+    items: items.map((i) => ({ name: i.name, qty: i.qty, unit: i.unit, unitPrice: i.unit_price, amount: i.amount, needPrescription: !!i.need_prescription })),
+    payments: pays.map((x) => ({ kind: x.kind, amount: x.amount, method: x.method, at: x.at })),
+  };
+};
+
+R('GET', '/api/v1/purchase/orders', ['village', 'agent', 'elder', 'family'], (ctx) => {
+  const rows = ctx.query.orderNo
+    ? all('SELECT * FROM purchase_order WHERE order_no = ? ORDER BY created_at DESC', ctx.query.orderNo)
+    : all('SELECT * FROM purchase_order ORDER BY created_at DESC LIMIT 50');
+  return { items: rows.map(mapPurchase) };
+});
+
+R('GET', '/api/v1/purchase/orders/:id', ['village', 'agent', 'elder', 'family'], (ctx) => {
+  if (!ctx.params.id) throw bad('缺少代买单 ID');
+  const p = get('SELECT * FROM purchase_order WHERE id = ?', ctx.params.id);
+  if (!p) throw notFound('代买单不存在');
+  return mapPurchase(p);
+});
+
+R('POST', '/api/v1/purchase/orders/:id/items', ['elder', 'family', 'agent'], (ctx) => {
+  const p = get('SELECT * FROM purchase_order WHERE id = ?', ctx.params.id);
+  if (!p) throw notFound('代买单不存在');
+  if (p.status !== 'quoting') throw conflict('报价后不能改商品');
+  const { name, qty, unit, unitPrice, needPrescription } = ctx.body;
+  if (!name || !qty || unitPrice == null) throw bad('商品名、数量、单价必填');
+  if (!Number.isInteger(Number(unitPrice))) throw bad('单价必须是整数分');
+  const amount = Math.round(qty * unitPrice);
+  run('INSERT INTO purchase_order_item(id,purchase_id,name,qty,unit,unit_price,amount,need_prescription) VALUES(?,?,?,?,?,?,?,?)',
+    nextNo('PI'), p.id, name, qty, unit || '件', unitPrice, amount, needPrescription ? 1 : 0);
+  return mapPurchase(p);
+});
+
+R('POST', '/api/v1/purchase/orders/:id/quote', ['agent', 'village'], (ctx) => {
+  const p = get('SELECT * FROM purchase_order WHERE id = ?', ctx.params.id);
+  if (!p) throw notFound('代买单不存在');
+  const items = all('SELECT * FROM purchase_order_item WHERE purchase_id = ?', p.id);
+  if (!items.length) throw bad('没有商品，无法报价');
+  const amount = items.reduce((s, x) => s + x.amount, 0);
+  run('UPDATE purchase_order SET quote_amount=?, quote_at=?, quote_by=? WHERE id=?',
+    amount, now(), ctx.actor.id, p.id);
+  return { ...mapPurchase(get('SELECT * FROM purchase_order WHERE id = ?', p.id)), quoteAmount: amount, needConfirm: true };
+});
+
+R('POST', '/api/v1/purchase/orders/:id/confirm', ['elder', 'family'], (ctx) => {
+  const p = get('SELECT * FROM purchase_order WHERE id = ?', ctx.params.id);
+  if (!p) throw notFound('代买单不存在');
+  if (!p.quote_amount) throw bad('尚未报价');
+  run('UPDATE purchase_order SET status=?, confirmed_by=?, confirmed_at=? WHERE id=?', 'confirmed', ctx.actor.id, now(), p.id);
+  return mapPurchase(get('SELECT * FROM purchase_order WHERE id = ?', p.id));
+});
+
+R('POST', '/api/v1/purchase/orders/:id/pay', ['agent', 'family', 'elder'], (ctx) => {
+  const { kind = 'pay', amount, method, payer } = ctx.body;
+  const p = get('SELECT * FROM purchase_order WHERE id = ?', ctx.params.id);
+  if (!p) throw notFound('代买单不存在');
+  if (!amount) throw bad('金额必填');
+  if (!Number.isInteger(Number(amount))) throw bad('金额必须是整数分');
+  run('INSERT INTO purchase_payment(id,purchase_id,kind,amount,method,payer,at) VALUES(?,?,?,?,?,?,?)',
+    nextNo('PY'), p.id, kind, amount, method || 'cash', payer || ctx.actor.name, now());
+  return mapPurchase(get('SELECT * FROM purchase_order WHERE id = ?', p.id));
+});
+
+R('POST', '/api/v1/purchase/orders/:id/sign', ['agent', 'village'], (ctx) => {
+  const p = get('SELECT * FROM purchase_order WHERE id = ?', ctx.params.id);
+  if (!p) throw notFound('代买单不存在');
+  const ev = get('SELECT * FROM evidence WHERE id = ?', ctx.body.evidenceId);
+  if (!ev || ev.type !== 'service_photo') throw bad('签收必须有照片证据（type=service_photo）');
+  run('UPDATE purchase_order SET status=? WHERE id=?', 'signed', p.id);
+  return { ...mapPurchase(get('SELECT * FROM purchase_order WHERE id = ?', p.id)), evidenceId: ev.id };
+});
+
+R('POST', '/api/v1/purchase/orders/:id/settle', ['village'], (ctx) => {
+  const p = get('SELECT * FROM purchase_order WHERE id = ?', ctx.params.id);
+  if (!p) throw notFound('代买单不存在');
+  if (p.status !== 'signed') throw conflict('未签收不能结算');
+  const pays = all("SELECT * FROM purchase_payment WHERE purchase_id=? AND kind IN ('pay','supplement')", p.id);
+  const refunds = all("SELECT * FROM purchase_payment WHERE purchase_id=? AND kind='refund'", p.id);
+  const paid = pays.reduce((s, x) => s + x.amount, 0);
+  const refunded = refunds.reduce((s, x) => s + x.amount, 0);
+  if (paid - refunded !== p.quote_amount) {
+    throw bad(`金额不平：应付 ${p.quote_amount}，已付 ${paid}，已退 ${refunded}`);
+  }
+  run('UPDATE purchase_order SET status=? WHERE id=?', 'settled', p.id);
+  return { ...mapPurchase(get('SELECT * FROM purchase_order WHERE id = ?', p.id)), paid, refunded };
+});
+
+// ---------------- AI 与政策 ----------------
+R('POST', '/api/v1/ai/asr', ['elder', 'family', 'village', 'agent'], (ctx) => {
+  const text = ctx.body.text || '';
+  const conf = text ? 0.78 : 0;
+  return { text, confidence: conf, model: 'yanan-asr-v1.2', needConfirm: conf < 0.85, demo: true };
+});
+
+R('POST', '/api/v1/ai/intent', ['elder', 'family', 'village', 'agent'], (ctx) => {
+  const t = String(ctx.body.text || '');
+  const isMed = /医保|参保|报销/.test(t);
+  const candidates = isMed
+    ? [{ intent: 'MED_INS_ENROLL', score: 0.62 }, { intent: 'MED_INS_REIMBURSE', score: 0.21 }]
+    : [{ intent: 'SOCIAL_CERT', score: 0.55 }, { intent: 'POLICY_QUERY', score: 0.3 }];
+  return { candidates, accepted: candidates[0].score >= 0.8, needHuman: true };
+});
+
+R('POST', '/api/v1/ai/intent/confirm', ['village', 'agent'], (ctx) => {
+  const { recordId, intent } = ctx.body;
+  if (!intent) throw bad('缺少意图');
+  run('UPDATE ai_intent_record SET corrected_intent=?, corrected_by=? WHERE id=?', intent, ctx.actor.id, recordId);
+  return { ok: true };
+});
+
+R('GET', '/api/v1/policies', null, (ctx) => {
+  return { items: all("SELECT * FROM policy WHERE status='published' AND (effective_to IS NULL OR effective_to > ?)", now()) };
+});
+
+// ---------------- 授权与审计 ----------------
+R('POST', '/api/v1/authorizations', ['elder', 'village'], (ctx) => {
+  const { elderId, userId, relation, scope, days } = ctx.body;
+  if (!elderId || !userId) throw bad('缺少老人或家属');
+  const validTo = now() + (days || 365) * 86400000;
+
+  // 同一对（老人,家属）只能有一条：已存在则重新授权（覆盖撤销/过期状态）
+  const exist = get('SELECT * FROM family_authorization WHERE elder_id = ? AND user_id = ?', elderId, userId);
+  if (exist) {
+    run(`UPDATE family_authorization SET relation=?, scope=?, grant_type='elder_grant', valid_from=?, valid_to=?,
+         status='active', revoked_by=NULL, revoked_at=NULL, revoke_reason=NULL WHERE id=?`,
+      relation || exist.relation, scope || exist.scope, now(), validTo, exist.id);
+    return { id: exist.id, status: 'active', reactivated: true };
+  }
+
+  const id = nextNo('AUTH');
+  run(`INSERT INTO family_authorization(id,elder_id,user_id,relation,scope,grant_type,valid_from,valid_to,status,created_at)
+       VALUES(?,?,?,?,?,?,?,?,?,?)`,
+    id, elderId, userId, relation || '亲属', scope || 'view_basic', 'elder_grant',
+    now(), validTo, 'active', now());
+  return { id, status: 'active' };
+});
+
+R('DELETE', '/api/v1/authorizations/:id', ['elder', 'village'], (ctx) => {
+  run("UPDATE family_authorization SET status='revoked', revoked_by=?, revoked_at=? WHERE id=?",
+    ctx.actor.id, now(), ctx.params.id);
+  return { revoked: true };
+});
+
+R('GET', '/api/v1/audit/access', ['village', 'town'], (ctx) => {
+  return { items: all('SELECT * FROM access_audit ORDER BY at DESC LIMIT 100') };
+});
+
+module.exports = { routes, assertElderAccess, audit };

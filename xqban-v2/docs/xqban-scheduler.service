@@ -1,0 +1,32 @@
+# 十一轮：Linux systemd 样例
+# 安装：
+#   sudo cp xqban-scheduler.service /etc/systemd/system/
+#   sudo systemctl daemon-reload
+#   sudo systemctl enable --now xqban-scheduler
+# 说明：
+#   - Restart=always 保证被 kill 后自动拉起
+#   - RestartPreventExitStatus=2 3：参数错误 / 生产门禁拒绝启动时不无限重启
+#   - 阈值用正式环境值，禁止秒级
+[Unit]
+Description=Xiangqinban emergency scheduler
+After=network.target
+
+[Service]
+Type=simple
+WorkingDirectory=/opt/xqban/xqban-v2
+Environment=XQB_ENV=production
+Environment=XQB_DB=/opt/xqban/xqban-v2/server/data/xqban.db
+Environment=XQB_SCHED_INTERVAL_MS=60000
+Environment=XQB_EMG_TIMEOUT_MS=120000
+Environment=XQB_EMG_HANDLING_MS=600000
+Environment=XQB_EMG_SUPERVISE_MS=300000
+Environment=XQB_EMG_MAX_SUPERVISE=3
+ExecStart=/usr/bin/node server/tools/supervisor.mjs
+Restart=always
+RestartSec=5
+RestartPreventExitStatus=2 3
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target
